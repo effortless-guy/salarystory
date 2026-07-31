@@ -175,19 +175,22 @@ function PersonBlock({
 
   return (
     <section className="space-y-3 rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
-      <div className="flex min-h-11 items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => !editing && api.togglePerson(person.id)}
-          className="tap group flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
-        >
-          <div className="relative flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors duration-300 ease-out group-hover:bg-accent/60">
+      <div
+        role="button"
+        tabIndex={0}
+        aria-expanded={!person.collapsed}
+        onClick={() => !editing && api.togglePerson(person.id)}
+        onKeyDown={(e) => {
+          if (!editing && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            api.togglePerson(person.id);
+          }
+        }}
+        className="tap group flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl"
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-3 text-left">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors duration-300 ease-out group-hover:bg-accent/60">
             <User className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            <ChevronDown
-              className={`absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-background text-muted-foreground transition-transform duration-300 ease-out ${
-                person.collapsed ? "-rotate-90" : "rotate-0"
-              }`}
-            />
           </div>
           <div className="min-w-0 flex-1">
             {editing ? (
@@ -227,8 +230,11 @@ function PersonBlock({
               </>
             )}
           </div>
-        </button>
-        <div className="flex shrink-0 items-center gap-0.5">
+        </div>
+        <div
+          className="flex shrink-0 items-center gap-0.5"
+          onClick={(e) => e.stopPropagation()}
+        >
           <span
             className={`money text-[15px] font-semibold tracking-tight ${
               balance > 0
