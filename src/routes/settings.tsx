@@ -11,7 +11,6 @@ import {
 } from "../components/ui/select";
 import { Moon, Sun, Download, Upload } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { InstallAppButton } from "../components/InstallApp";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -145,7 +144,6 @@ function SettingsPage() {
         </Section>
 
         <Section title="App">
-          <InstallAppButton />
           <Row label="Notifications" description="Monthly rollover & subscription reminders">
             <Switch
               checked={settings.notifications}
