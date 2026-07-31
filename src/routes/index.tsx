@@ -562,9 +562,12 @@ function ImportTemplate({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
-          <Copy className="h-3.5 w-3.5" />
-          Import
+        <button
+          type="button"
+          aria-label="Import month template"
+          className="tap flex size-9 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors duration-300 ease-out hover:bg-accent/60 hover:text-foreground"
+        >
+          <Copy className="h-[17px] w-[17px]" strokeWidth={1.75} />
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-sm">
