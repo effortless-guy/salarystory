@@ -15,6 +15,7 @@ import { BottomTabs } from "../components/BottomTabs";
 import { SplashScreen } from "../components/SplashScreen";
 import { InstallBanner } from "../components/InstallBanner";
 import { Toaster } from "../components/ui/sonner";
+import { Reminders } from "../components/Reminders";
 import { useSettings } from "../lib/finance-store";
 
 function NotFoundComponent() {
@@ -150,6 +151,7 @@ function AppShell() {
         <Outlet />
       </div>
       <BottomTabs />
+      <Reminders />
       <Toaster position="top-center" />
     </div>
   );
