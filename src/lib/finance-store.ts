@@ -391,6 +391,43 @@ export const monthlyEquivalent = (s: Subscription) => {
   }
 };
 
+const CYCLE_MONTHS: Record<BillingCycle, number> = {
+  monthly: 1,
+  quarterly: 3,
+  semiannual: 6,
+  yearly: 12,
+};
+
+/** Next renewal date derived from the last payment date + billing cycle. */
+export function nextRenewal(s: Subscription, from: Date = new Date()): Date | undefined {
+  if (!s.lastPaid) return undefined;
+  const [y, m, d] = s.lastPaid.split("-").map(Number);
+  if (!y || !m || !d) return undefined;
+  const step = CYCLE_MONTHS[s.cycle];
+  const today = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  let next = addMonthsClamped(y, m - 1, d, step);
+  let guard = 0;
+  while (next < today && guard < 600) {
+    guard += 1;
+    next = addMonthsClamped(y, m - 1, d, step * (guard + 1));
+  }
+  return next;
+}
+
+function addMonthsClamped(year: number, monthIndex: number, day: number, months: number) {
+  const target = new Date(year, monthIndex + months, 1);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  return new Date(target.getFullYear(), target.getMonth(), Math.min(day, lastDay));
+}
+
+export function formatRenewal(date: Date) {
+  return date.toLocaleDateString(undefined, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 const defaultSettings: Settings = {
   currency: "$",
   theme: "light",
