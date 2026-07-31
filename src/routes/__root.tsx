@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomTabs } from "../components/BottomTabs";
 import { SplashScreen } from "../components/SplashScreen";
+import { InstallBanner } from "../components/InstallApp";
 import { useSettings } from "../lib/finance-store";
 
 function NotFoundComponent() {
@@ -144,6 +145,7 @@ function AppShell() {
     <div className="min-h-screen bg-background text-foreground">
       <SplashScreen />
       <div className="mx-auto max-w-md pb-24">
+        <InstallBanner />
         <Outlet />
       </div>
       <BottomTabs />
