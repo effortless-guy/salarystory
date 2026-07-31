@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomTabs } from "../components/BottomTabs";
 import { SplashScreen } from "../components/SplashScreen";
 import { InstallBanner } from "../components/InstallBanner";
+import { Toaster } from "../components/ui/sonner";
 import { useSettings } from "../lib/finance-store";
 
 function NotFoundComponent() {
@@ -149,6 +150,7 @@ function AppShell() {
         <Outlet />
       </div>
       <BottomTabs />
+      <Toaster position="top-center" />
     </div>
   );
 }
