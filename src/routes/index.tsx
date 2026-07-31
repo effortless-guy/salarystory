@@ -68,7 +68,7 @@ function SalaryPage() {
 
   return (
     <div>
-      <header className="sticky top-0 z-10 bg-background/85 px-6 pt-8 pb-6 backdrop-blur-md">
+      <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
         <div className="flex items-start justify-between gap-4">
           <PeriodPicker
             year={s.year}
@@ -87,7 +87,7 @@ function SalaryPage() {
         <button
           type="button"
           onClick={() => setSalaryOpen(true)}
-          className="mt-2 flex items-baseline gap-2 text-left"
+          className="tap mt-2.5 -ml-1 flex items-baseline gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-accent/50"
         >
           <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
             Salary
@@ -95,26 +95,26 @@ function SalaryPage() {
           <span className="num text-sm font-medium">
             {income === undefined ? "Set salary" : formatMoney(income, settings.currency)}
           </span>
-          <Pencil className="h-3 w-3 text-muted-foreground" />
+          <Pencil className="icon-quiet h-3 w-3" />
         </button>
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-border/50 bg-muted/30 px-4 py-3">
+          <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
             <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
               Spend
             </p>
-            <p className="num mt-1 text-xl font-semibold tracking-tight">
+            <p className="num mt-1.5 text-xl font-semibold tracking-tight">
               {formatMoney(monthTotal, settings.currency)}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setSalaryOpen(true)}
-            className="rounded-2xl border border-border/50 bg-muted/30 px-4 py-3 text-left"
+            className="tap rounded-2xl border border-border bg-muted/25 px-4 py-3 text-left hover:bg-accent/50"
           >
             <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
               Remaining
             </p>
-            <p className="num mt-1 text-xl font-semibold tracking-tight">
+            <p className="num mt-1.5 text-xl font-semibold tracking-tight">
               {income === undefined
                 ? "--"
                 : formatMoney(income - monthTotal, settings.currency)}
@@ -123,7 +123,7 @@ function SalaryPage() {
         </div>
       </header>
 
-      <main className="space-y-7 px-6 pb-16 pt-4">
+      <main className="space-y-3 px-5 pb-16 pt-1">
         {s.currentMonth.categories.map((c) => (
           <CategoryBlock key={c.id} category={c} currency={settings.currency} api={s} />
         ))}
