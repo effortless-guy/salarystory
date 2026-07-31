@@ -17,8 +17,8 @@ export function SplashScreen() {
       return () => clearTimeout(t);
     }
 
-    const out = setTimeout(() => setPhase("out"), 600);
-    const done = setTimeout(() => setPhase("done"), 900);
+    const out = setTimeout(() => setPhase("out"), 1100);
+    const done = setTimeout(() => setPhase("done"), 1500);
     return () => {
       clearTimeout(out);
       clearTimeout(done);
@@ -30,26 +30,32 @@ export function SplashScreen() {
   return (
     <div
       aria-hidden
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-background transition-opacity duration-300 ease-out motion-reduce:transition-none"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-background transition-opacity duration-400 ease-out motion-reduce:transition-none"
       style={{ opacity: phase === "out" ? 0 : 1 }}
     >
-      <div className="flex flex-col items-center gap-4 animate-fade-in motion-reduce:animate-none">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-muted/40">
-          <svg
-            viewBox="0 0 24 24"
-            className="h-7 w-7 text-foreground"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+      <div className="flex flex-col items-center gap-5 animate-fade-in motion-reduce:animate-none">
+        <div className="relative h-14 w-14">
+          {/* static faint ring */}
+          <div className="absolute inset-0 rounded-full border border-border" />
+          {/* rotating arc */}
+          <div
+            className="absolute inset-0 rounded-full border border-transparent border-t-foreground/70 motion-reduce:animate-none"
+            style={{ animation: "spin 1.4s cubic-bezier(0.45,0,0.25,1) infinite" }}
+          />
+          {/* orbiting dot */}
+          <div
+            className="absolute inset-0 motion-reduce:animate-none"
+            style={{ animation: "spin 2.8s linear infinite" }}
           >
-            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v16H6.5A2.5 2.5 0 0 1 4 17.5z" />
-            <path d="M8 8.5h7M8 12h7M8 15.5h4" />
-          </svg>
+            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
+          </div>
+          {/* center mark */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="h-1.5 w-1.5 rounded-full bg-foreground/30" />
+          </div>
         </div>
-        <span className="text-sm font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-          Ledger
+        <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+          Personal Finance
         </span>
       </div>
     </div>
