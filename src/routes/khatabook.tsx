@@ -37,12 +37,12 @@ import { SummaryMetrics } from "../components/SummaryMetrics";
 export const Route = createFileRoute("/khatabook")({
   head: () => ({
     meta: [
-      { title: "Khatabook — Ledger" },
+      { title: "KhataBook — Ledger" },
       {
         name: "description",
         content: "Track money you lent and borrowed, person by person.",
       },
-      { property: "og:title", content: "Khatabook — Ledger" },
+      { property: "og:title", content: "KhataBook — Ledger" },
       {
         property: "og:description",
         content: "Track money you lent and borrowed, person by person.",
