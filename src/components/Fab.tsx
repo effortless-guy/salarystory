@@ -37,7 +37,7 @@ export function Fab({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`fixed right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-black/15 ring-1 ring-border transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+      className={`fixed right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-black/10 ring-1 ring-border transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04] active:scale-[0.96] ${
         hidden
           ? "pointer-events-none translate-y-6 opacity-0"
           : "translate-y-0 opacity-100"

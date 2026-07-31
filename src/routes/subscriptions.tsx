@@ -61,15 +61,15 @@ function SubscriptionsPage() {
 
   return (
     <div>
-      <header className="sticky top-0 z-10 bg-background/85 px-6 pt-8 pb-6 backdrop-blur-md">
-        <h1 className="mb-5 text-2xl font-semibold leading-none tracking-tight">
+      <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
+        <h1 className="mb-4 text-2xl font-semibold leading-none tracking-tight">
           Subscriptions
         </h1>
         {(() => {
           const showWeekly = settings.showWeeklyTotal !== false;
           const showYearly = settings.showYearlyTotal !== false;
           return (
-            <div className="grid grid-cols-3 items-end gap-3">
+            <div className="grid grid-cols-3 items-end gap-3 rounded-2xl border border-border bg-muted/25 px-4 py-3">
               <div className="text-left">
                 {showWeekly && (
                   <>
@@ -107,8 +107,8 @@ function SubscriptionsPage() {
         })()}
       </header>
 
-      <main className="px-6 pb-16 pt-4">
-        <ul className="space-y-2">
+      <main className="px-5 pb-16 pt-1">
+        <ul className="space-y-3">
           {subs.map((s) => (
             <SubRow
               key={s.id}
@@ -156,7 +156,7 @@ function SubRow({
 
   if (editing) {
     return (
-      <li className="space-y-2 rounded-2xl border border-border/50 bg-muted/30 p-4">
+      <li className="space-y-2 rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
         <div className="flex items-center gap-2">
           <Input value={name} onChange={(e) => setName(e.target.value)} className="h-8 flex-1" />
           <Button
@@ -201,24 +201,35 @@ function SubRow({
   }
 
   return (
-    <li className="flex items-center justify-between rounded-2xl border border-border/50 bg-muted/30 px-4 py-2.5">
-      <button onClick={() => setEditing(true)} className="min-h-11 min-w-0 flex-1 text-left">
-        <p className="truncate text-[17px] font-semibold leading-tight tracking-tight">{sub.name}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground/60">
+    <li className="flex items-center justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
+      <button
+        onClick={() => setEditing(true)}
+        className="tap min-h-11 min-w-0 flex-1 text-left"
+      >
+        <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
+          {sub.name}
+        </p>
+        <p className="mt-0.5 text-[11px] text-muted-foreground/70">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
         </p>
       </button>
-      <div className="flex items-center gap-2 pl-3">
-        <div className="text-right">
-          <span className="num text-base font-semibold">
+      <div className="flex shrink-0 items-center gap-0.5 pl-3">
+        <div className="flex items-baseline justify-end gap-1">
+          <span className="money text-[15px] font-semibold tracking-tight">
             {formatMoney(monthly, currency)}
           </span>
-          <span className="ml-1 text-[10px] font-medium uppercase tracking-widest text-muted-foreground/60">
+          <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground/60">
             /mo
           </span>
         </div>
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground/50 transition-colors duration-200 hover:text-foreground" onClick={() => setEditing(true)}>
-          <Pencil className="h-3.5 w-3.5" />
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Edit subscription"
+          className="icon-quiet tap h-7 w-7 hover:bg-accent/60"
+          onClick={() => setEditing(true)}
+        >
+          <Pencil className="h-3 w-3" />
         </Button>
       </div>
     </li>
