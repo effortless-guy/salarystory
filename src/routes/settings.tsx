@@ -31,6 +31,14 @@ import {
   serializeBackup,
 } from "../lib/backup";
 import { toast } from "sonner";
+import {
+  DEFAULT_LEAD_DAYS,
+  LEAD_DAY_OPTIONS,
+  getLeadDays,
+  notificationPermission,
+  requestNotificationPermission,
+} from "../lib/notifications";
+import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -68,6 +76,29 @@ const LANGUAGES = [
 
 function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
+  const [permission, setPermission] = useState<NotificationPermission | "unsupported">(
+    "default",
+  );
+
+  useEffect(() => setPermission(notificationPermission()), []);
+
+  const toggleNotifications = async (checked: boolean) => {
+    if (checked && notificationPermission() === "default") {
+      const result = await requestNotificationPermission();
+      setPermission(result);
+      if (result === "denied") {
+        toast.error("Notifications are blocked in your browser settings.");
+      }
+    }
+    setSettings({ ...settings, notifications: checked });
+  };
+
+  const permissionNote =
+    permission === "denied"
+      ? "Blocked by the browser — reminders show inside the app instead."
+      : permission === "unsupported"
+        ? "This browser can't show system notifications — reminders show inside the app."
+        : "Subscription renewals and recurring contributions";
 
   const backup = () => {
     const now = new Date();
@@ -153,13 +184,33 @@ function SettingsPage() {
         </Section>
 
         <Section title="App">
-          <Row label="Notifications" description="Monthly rollover & subscription reminders">
+          <Row label="Reminders" description={permissionNote}>
             <Switch
-              checked={settings.notifications}
-              onCheckedChange={(checked) =>
-                setSettings({ ...settings, notifications: checked })
-              }
+              checked={settings.notifications !== false}
+              onCheckedChange={toggleNotifications}
             />
+          </Row>
+          <Row
+            label="Remind me"
+            description="How early to warn before a due date"
+          >
+            <Select
+              value={String(getLeadDays(settings))}
+              onValueChange={(v) =>
+                setSettings({ ...settings, reminderLeadDays: Number(v) || DEFAULT_LEAD_DAYS })
+              }
+            >
+              <SelectTrigger className="w-36" disabled={settings.notifications === false}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {LEAD_DAY_OPTIONS.map((d) => (
+                  <SelectItem key={d} value={String(d)}>
+                    {d} day{d === 1 ? "" : "s"} before
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </Row>
         </Section>
 
