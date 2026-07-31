@@ -22,6 +22,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../components/ui/alert-dialog";
+import {
+  BackupError,
+  applyBackup,
+  backupFileName,
+  createBackup,
+  parseBackup,
+  serializeBackup,
+} from "../lib/backup";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -61,18 +70,16 @@ function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
 
   const backup = () => {
-    const dump: Record<string, string> = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith("pft.")) dump[key] = localStorage.getItem(key) ?? "";
-    }
-    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const now = new Date();
+    const file = serializeBackup(createBackup(localStorage, now));
+    const blob = new Blob([file], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ledger-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = backupFileName(now);
     a.click();
     URL.revokeObjectURL(url);
+    toast.success("Backup downloaded");
   };
 
   const restore = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -80,13 +87,15 @@ function SettingsPage() {
     e.target.value = "";
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text()) as Record<string, string>;
-      const keys = Object.keys(parsed).filter((k) => k.startsWith("pft."));
-      if (keys.length === 0) throw new Error("empty");
-      for (const k of keys) localStorage.setItem(k, parsed[k]);
+      const parsed = parseBackup(await file.text());
+      applyBackup(localStorage, parsed);
       location.reload();
-    } catch {
-      alert("That file isn't a valid Personal Finance backup.");
+    } catch (err) {
+      toast.error(
+        err instanceof BackupError
+          ? err.message
+          : "That file isn't a valid Personal Finance backup.",
+      );
     }
   };
 
