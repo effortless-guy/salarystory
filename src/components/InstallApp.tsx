@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Share, Plus, Smartphone, X } from "lucide-react";
 import { Button } from "./ui/button";
 import {
@@ -77,11 +77,12 @@ const DISMISS_KEY = "pft.installBannerDismissed";
 /** Subtle dismissible banner shown near the top of the app. */
 export function InstallBanner() {
   const { available, installed, isIOS, promptInstall } = useInstallPrompt();
-  const [dismissed, setDismissed] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.localStorage.getItem(DISMISS_KEY) === "1";
-  });
+  const [dismissed, setDismissed] = useState(true);
   const [showIOS, setShowIOS] = useState(false);
+
+  useEffect(() => {
+    setDismissed(window.localStorage.getItem(DISMISS_KEY) === "1");
+  }, []);
 
   if (installed || dismissed || (!available && !isIOS)) return null;
 
