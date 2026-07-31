@@ -31,7 +31,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Fab } from "../components/Fab";
 import { getCategoryIcon } from "../lib/category-icons";
 
 export const Route = createFileRoute("/")({
@@ -69,7 +68,7 @@ function SalaryPage() {
   return (
     <div>
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <PeriodPicker
             year={s.year}
             month={s.month}
@@ -82,7 +81,17 @@ function SalaryPage() {
             onYearChange={s.setYear}
             onAddYear={s.addYear}
           />
-          <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
+          <div className="-mr-1 flex shrink-0 items-center gap-1">
+            <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
+            <button
+              type="button"
+              aria-label="Add category"
+              onClick={() => setAddCatOpen(true)}
+              className="tap flex size-9 items-center justify-center rounded-full border border-border bg-muted/25 text-foreground transition-colors duration-300 ease-out hover:bg-accent/60"
+            >
+              <Plus className="h-[18px] w-[18px]" strokeWidth={2} />
+            </button>
+          </div>
         </div>
         <button
           type="button"
@@ -128,8 +137,6 @@ function SalaryPage() {
           <CategoryBlock key={c.id} category={c} currency={settings.currency} api={s} />
         ))}
       </main>
-
-      <Fab label="Add category" onClick={() => setAddCatOpen(true)} />
 
       <Dialog
         open={salaryOpen}
@@ -555,9 +562,12 @@ function ImportTemplate({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
-          <Copy className="h-3.5 w-3.5" />
-          Import
+        <button
+          type="button"
+          aria-label="Import month template"
+          className="tap flex size-9 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors duration-300 ease-out hover:bg-accent/60 hover:text-foreground"
+        >
+          <Copy className="h-[17px] w-[17px]" strokeWidth={1.75} />
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-sm">
