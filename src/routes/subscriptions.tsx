@@ -26,7 +26,7 @@ import {
   DialogFooter,
 } from "../components/ui/dialog";
 import { Label } from "../components/ui/label";
-import { Fab } from "../components/Fab";
+import { HeaderAction } from "../components/HeaderAction";
 
 export const Route = createFileRoute("/subscriptions")({
   head: () => ({
@@ -62,9 +62,12 @@ function SubscriptionsPage() {
   return (
     <div>
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
-        <h1 className="mb-4 text-2xl font-semibold leading-none tracking-tight">
-          Subscriptions
-        </h1>
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">
+            Subscriptions
+          </h1>
+          <HeaderAction icon={Plus} label="Add Subscription" onClick={() => setAdding(true)} />
+        </div>
         {(() => {
           const showWeekly = settings.showWeeklyTotal !== false;
           const showYearly = settings.showYearlyTotal !== false;
@@ -120,8 +123,6 @@ function SubscriptionsPage() {
           ))}
         </ul>
       </main>
-
-      <Fab label="Add subscription" onClick={() => setAdding(true)} />
 
       <NewSubDialog
         open={adding}
