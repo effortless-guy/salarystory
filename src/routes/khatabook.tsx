@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ChevronDown, Pencil, Check, Trash2, User } from "lucide-react";
+import { ChevronDown, Pencil, Check, Trash2, User, Plus } from "lucide-react";
 import {
   useKhatabook,
   useSettings,
