@@ -31,7 +31,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Fab } from "../components/Fab";
 import { getCategoryIcon } from "../lib/category-icons";
 
 export const Route = createFileRoute("/")({
@@ -82,7 +81,17 @@ function SalaryPage() {
             onYearChange={s.setYear}
             onAddYear={s.addYear}
           />
-          <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
+          <div className="-mr-1 flex shrink-0 items-center gap-1">
+            <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
+            <button
+              type="button"
+              aria-label="Add category"
+              onClick={() => setAddCatOpen(true)}
+              className="tap flex size-9 items-center justify-center rounded-full border border-border bg-muted/25 text-foreground transition-colors duration-300 ease-out hover:bg-accent/60"
+            >
+              <Plus className="h-[18px] w-[18px]" strokeWidth={2} />
+            </button>
+          </div>
         </div>
         <button
           type="button"
@@ -128,8 +137,6 @@ function SalaryPage() {
           <CategoryBlock key={c.id} category={c} currency={settings.currency} api={s} />
         ))}
       </main>
-
-      <Fab label="Add category" onClick={() => setAddCatOpen(true)} />
 
       <Dialog
         open={salaryOpen}
