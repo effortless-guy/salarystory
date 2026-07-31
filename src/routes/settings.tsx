@@ -24,11 +24,11 @@ export const Route = createFileRoute("/settings")({
 });
 
 const CURRENCIES = [
+  { code: "₹", label: "INR ₹" },
   { code: "$", label: "USD $" },
   { code: "€", label: "EUR €" },
   { code: "£", label: "GBP £" },
   { code: "¥", label: "JPY ¥" },
-  { code: "₹", label: "INR ₹" },
   { code: "₩", label: "KRW ₩" },
   { code: "₽", label: "RUB ₽" },
   { code: "CHF", label: "CHF" },
