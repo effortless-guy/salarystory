@@ -359,6 +359,14 @@ export function useSalary() {
   };
 }
 
+function daysAgoISO(days: number) {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+}
+
 export function useSubscriptions() {
   const [subs, setSubs, hydrated] = usePersisted<Subscription[]>(SUBS_KEY, () => [
     { id: uid(), name: "Netflix", price: 15.99, cycle: "monthly", lastPaid: daysAgoISO(12) },
