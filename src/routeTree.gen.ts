@@ -14,6 +14,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as KhatabookRouteImport } from './routes/khatabook'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NetworthIndexRouteImport } from './routes/networth.index'
+import { Route as NetworthAssetIdRouteImport } from './routes/networth.$assetId'
 
 const SubscriptionsRoute = SubscriptionsRouteImport.update({
   id: '/subscriptions',
@@ -40,12 +41,18 @@ const NetworthIndexRoute = NetworthIndexRouteImport.update({
   path: '/networth/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NetworthAssetIdRoute = NetworthAssetIdRouteImport.update({
+  id: '/networth/$assetId',
+  path: '/networth/$assetId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/khatabook': typeof KhatabookRoute
   '/settings': typeof SettingsRoute
   '/subscriptions': typeof SubscriptionsRoute
+  '/networth/$assetId': typeof NetworthAssetIdRoute
   '/networth/': typeof NetworthIndexRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/khatabook': typeof KhatabookRoute
   '/settings': typeof SettingsRoute
   '/subscriptions': typeof SubscriptionsRoute
+  '/networth/$assetId': typeof NetworthAssetIdRoute
   '/networth': typeof NetworthIndexRoute
 }
 export interface FileRoutesById {
@@ -61,19 +69,33 @@ export interface FileRoutesById {
   '/khatabook': typeof KhatabookRoute
   '/settings': typeof SettingsRoute
   '/subscriptions': typeof SubscriptionsRoute
+  '/networth/$assetId': typeof NetworthAssetIdRoute
   '/networth/': typeof NetworthIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/khatabook' | '/settings' | '/subscriptions' | '/networth/'
+  fullPaths:
+    | '/'
+    | '/khatabook'
+    | '/settings'
+    | '/subscriptions'
+    | '/networth/$assetId'
+    | '/networth/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/khatabook' | '/settings' | '/subscriptions' | '/networth'
+  to:
+    | '/'
+    | '/khatabook'
+    | '/settings'
+    | '/subscriptions'
+    | '/networth/$assetId'
+    | '/networth'
   id:
     | '__root__'
     | '/'
     | '/khatabook'
     | '/settings'
     | '/subscriptions'
+    | '/networth/$assetId'
     | '/networth/'
   fileRoutesById: FileRoutesById
 }
@@ -82,6 +104,7 @@ export interface RootRouteChildren {
   KhatabookRoute: typeof KhatabookRoute
   SettingsRoute: typeof SettingsRoute
   SubscriptionsRoute: typeof SubscriptionsRoute
+  NetworthAssetIdRoute: typeof NetworthAssetIdRoute
   NetworthIndexRoute: typeof NetworthIndexRoute
 }
 
@@ -122,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NetworthIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/networth/$assetId': {
+      id: '/networth/$assetId'
+      path: '/networth/$assetId'
+      fullPath: '/networth/$assetId'
+      preLoaderRoute: typeof NetworthAssetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -130,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   KhatabookRoute: KhatabookRoute,
   SettingsRoute: SettingsRoute,
   SubscriptionsRoute: SubscriptionsRoute,
+  NetworthAssetIdRoute: NetworthAssetIdRoute,
   NetworthIndexRoute: NetworthIndexRoute,
 }
 export const routeTree = rootRouteImport
