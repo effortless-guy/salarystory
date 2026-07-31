@@ -30,30 +30,44 @@ export function SplashScreen() {
   return (
     <div
       aria-hidden
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-background transition-opacity duration-400 ease-out motion-reduce:transition-none"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-background transition-opacity duration-500 ease-out"
       style={{ opacity: phase === "out" ? 0 : 1 }}
     >
-      <div className="flex flex-col items-center gap-5 animate-fade-in motion-reduce:animate-none">
-        <div className="relative h-14 w-14">
-          {/* static faint ring */}
-          <div className="absolute inset-0 rounded-full border border-border" />
-          {/* rotating arc */}
-          <div
-            className="absolute inset-0 rounded-full border border-transparent border-t-foreground/70 motion-reduce:animate-none"
-            style={{ animation: "spin 1.4s cubic-bezier(0.45,0,0.25,1) infinite" }}
+      <div
+        className="flex flex-col items-center gap-6"
+        style={{ animation: "splash-rise 420ms cubic-bezier(0.22,1,0.36,1) both" }}
+      >
+        {/* Rotating arc loader */}
+        <svg
+          viewBox="0 0 48 48"
+          className="h-12 w-12"
+          style={{ animation: "splash-spin 1.6s linear infinite" }}
+        >
+          <circle
+            cx="24"
+            cy="24"
+            r="20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="text-border"
           />
-          {/* orbiting dot */}
-          <div
-            className="absolute inset-0 motion-reduce:animate-none"
-            style={{ animation: "spin 2.8s linear infinite" }}
-          >
-            <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
-          </div>
-          {/* center mark */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground/30" />
-          </div>
-        </div>
+          <circle
+            cx="24"
+            cy="24"
+            r="20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="text-foreground"
+            style={{
+              transformOrigin: "center",
+              animation: "splash-dash 1.4s cubic-bezier(0.45,0,0.25,1) infinite",
+            }}
+          />
+        </svg>
+
         <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted-foreground">
           Personal Finance
         </span>
