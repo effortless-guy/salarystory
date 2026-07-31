@@ -33,6 +33,7 @@ import {
 } from "../components/ui/select";
 import { getCategoryIcon } from "../lib/category-icons";
 import { HeaderAction } from "../components/HeaderAction";
+import { SummaryMetrics } from "../components/SummaryMetrics";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,30 +101,24 @@ function SalaryPage() {
           </button>
           <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              Spend
-            </p>
-            <p className="num mt-1.5 text-xl font-semibold tracking-tight">
-              {formatMoney(monthTotal, settings.currency)}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setSalaryOpen(true)}
-            className="tap rounded-2xl border border-border bg-muted/25 px-4 py-3 text-left hover:bg-accent/50"
-          >
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              Remaining
-            </p>
-            <p className="num mt-1.5 text-xl font-semibold tracking-tight">
-              {income === undefined
+        <SummaryMetrics
+          className="mt-4"
+          left={{ label: "Spend", value: formatMoney(monthTotal, settings.currency) }}
+          right={{
+            label: "Remaining",
+            value:
+              income === undefined
                 ? "--"
-                : formatMoney(income - monthTotal, settings.currency)}
-            </p>
-          </button>
-        </div>
+                : formatMoney(income - monthTotal, settings.currency),
+            tone:
+              income === undefined
+                ? "muted"
+                : income - monthTotal < 0
+                  ? "negative"
+                  : "positive",
+            onClick: () => setSalaryOpen(true),
+          }}
+        />
       </header>
 
       <main className="space-y-3 px-5 pb-16 pt-1">
