@@ -9,7 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Download, Upload } from "lucide-react";
+import { Button } from "../components/ui/button";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
