@@ -235,14 +235,14 @@ function CategoryBlock({
   const [txAmount, setTxAmount] = useState("");
 
   return (
-    <section className="space-y-3 rounded-2xl border border-border/50 bg-muted/30 px-4 py-3.5">
+    <section className="space-y-3 rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
       <div className="flex min-h-11 items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => !editing && api.toggleCategory(category.id)}
-          className="group flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
+          className="tap group flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
         >
-          <div className="relative flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/55 bg-card text-foreground">
+          <div className="relative flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground transition-colors duration-300 ease-out group-hover:bg-accent/60">
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
             <ChevronDown
               className={`absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-background text-muted-foreground transition-transform duration-300 ease-out ${
@@ -275,8 +275,10 @@ function CategoryBlock({
               </div>
             ) : (
               <>
-                <h2 className="truncate text-lg font-semibold tracking-tight">{category.name}</h2>
-                <p className="text-xs text-muted-foreground/80">
+                <h2 className="truncate text-[15px] font-semibold leading-tight tracking-tight">
+                  {category.name}
+                </h2>
+                <p className="mt-0.5 text-[11px] text-muted-foreground/70">
                   {category.transactions.length}{" "}
                   {category.transactions.length === 1 ? "transaction" : "transactions"}
                 </p>
@@ -284,24 +286,31 @@ function CategoryBlock({
             )}
           </div>
         </button>
-        <div className="flex items-center gap-1">
-          <span className="num text-base font-semibold">{formatMoney(total, currency)}</span>
+        <div className="flex shrink-0 items-center gap-0.5">
+          <span className="money text-[15px] font-semibold tracking-tight">
+            {formatMoney(total, currency)}
+          </span>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground/50 transition-colors duration-200 hover:text-foreground">
-                <Pencil className="h-3.5 w-3.5" />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Category options"
+                className="icon-quiet tap h-7 w-7 hover:bg-accent/60"
+              >
+                <Pencil className="h-3 w-3" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="w-40 p-1">
               <button
                 onClick={() => setEditing(true)}
-                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent"
+                className="tap flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent/70"
               >
                 <Pencil className="h-3.5 w-3.5" /> Rename
               </button>
               <button
                 onClick={() => api.deleteCategory(category.id)}
-                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-destructive hover:bg-accent"
+                className="tap flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-destructive hover:bg-accent/70"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Delete
               </button>
@@ -316,7 +325,7 @@ function CategoryBlock({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="space-y-1 border-t border-border/50 pl-11 pt-2.5">
+          <div className="space-y-0.5 border-t border-border pl-12 pt-2">
           {category.transactions.map((t) => (
             <TransactionRow
               key={t.id}
@@ -363,7 +372,7 @@ function CategoryBlock({
           ) : (
             <button
               onClick={() => setAddOpen(true)}
-              className="flex min-h-11 items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="tap flex min-h-11 items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
             >
               <Plus className="h-3 w-3" /> Add transaction
             </button>
@@ -425,10 +434,10 @@ function TransactionRow({
   return (
     <button
       onClick={() => setEditing(true)}
-      className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-4 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-accent/60"
+      className="tap -mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-4 rounded-lg px-2 py-1.5 text-left hover:bg-accent/50"
     >
       <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">{name}</span>
-      <span className="num shrink-0 text-sm tabular-nums text-foreground/80">
+      <span className="money shrink-0 text-sm text-foreground/80">
         {formatMoney(amount, currency)}
       </span>
     </button>

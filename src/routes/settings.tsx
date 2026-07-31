@@ -51,11 +51,11 @@ function SettingsPage() {
 
   return (
     <div>
-      <header className="sticky top-0 z-10 bg-background/85 px-6 pt-10 pb-8 backdrop-blur-md">
-        <h1 className="text-3xl font-semibold leading-none tracking-tight">Settings</h1>
+      <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
+        <h1 className="text-2xl font-semibold leading-none tracking-tight">Settings</h1>
       </header>
 
-      <main className="space-y-12 px-6 pb-16 pt-4">
+      <main className="space-y-8 px-5 pb-16 pt-1">
         <Section title="Display">
           <Row label="Currency">
             <Select
@@ -131,7 +131,7 @@ function SettingsPage() {
         </Section>
 
         <Section title="Data">
-          <div className="p-4">
+          <div className="px-4 py-3.5">
             <button
               onClick={() => {
                 if (confirm("Reset all data? This cannot be undone.")) {
@@ -139,14 +139,14 @@ function SettingsPage() {
                   location.reload();
                 }
               }}
-              className="text-sm font-medium text-destructive hover:underline"
+              className="tap text-sm font-medium text-destructive hover:opacity-80"
             >
               Reset all data
             </button>
           </div>
         </Section>
 
-        <p className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="pt-2 text-center text-[10px] uppercase tracking-widest text-muted-foreground/70">
           Ledger · v1.0
         </p>
       </main>
@@ -156,11 +156,11 @@ function SettingsPage() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4">
-      <h2 className="px-1 text-[11px] font-semibold uppercase tracking-widest text-foreground/70">
+    <section className="space-y-2.5">
+      <h2 className="px-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
         {title}
       </h2>
-      <div className="divide-y divide-border/60 rounded-xl border border-border bg-card">
+      <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-muted/25">
         {children}
       </div>
     </section>
@@ -177,11 +177,11 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 px-4 py-4">
+    <div className="flex min-h-14 items-center justify-between gap-4 px-4 py-3.5">
       <div className="min-w-0">
         <Label className="text-sm font-medium">{label}</Label>
         {description && (
-          <p className="mt-1 text-xs text-muted-foreground/80">{description}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground/70">{description}</p>
         )}
       </div>
       <div className="shrink-0">{children}</div>
