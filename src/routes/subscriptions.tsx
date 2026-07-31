@@ -222,7 +222,7 @@ function SubRow({
   }
 
   return (
-    <li className="flex items-center justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
+    <li className="flex items-start justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
       <button
         onClick={() => setEditing(true)}
         className="tap min-h-11 min-w-0 flex-1 text-left"
@@ -237,7 +237,7 @@ function SubRow({
           {renewal ? `Next renewal: ${formatRenewal(renewal)}` : "No payment date set"}
         </p>
       </button>
-      <div className="flex shrink-0 items-center gap-0.5 pl-3">
+      <div className="flex shrink-0 items-center gap-0.5 pl-3 pt-0.5">
         <div className="flex items-baseline justify-end gap-1">
           <span className="money text-[15px] font-semibold tracking-tight">
             {formatMoney(monthly, currency)}
