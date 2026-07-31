@@ -68,7 +68,7 @@ function SalaryPage() {
   return (
     <div>
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <PeriodPicker
             year={s.year}
             month={s.month}
