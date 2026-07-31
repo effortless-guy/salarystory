@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomTabs } from "../components/BottomTabs";
 import { SplashScreen } from "../components/SplashScreen";
-import { InstallBanner } from "../components/InstallApp";
+import { InstallBanner } from "../components/InstallBanner";
 import { useSettings } from "../lib/finance-store";
 
 function NotFoundComponent() {
