@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { HeaderAction } from "../components/HeaderAction";
+import { SummaryMetrics } from "../components/SummaryMetrics";
 
 export const Route = createFileRoute("/khatabook")({
   head: () => ({
@@ -80,24 +81,19 @@ function KhatabookPage() {
           </h1>
           <HeaderAction icon={Plus} label="Add Person" onClick={() => setAddOpen(true)} />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              You will receive
-            </p>
-            <p className="num mt-1.5 text-xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400">
-              {formatMoney(receive, settings.currency)}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              You owe
-            </p>
-            <p className="num mt-1.5 text-xl font-semibold tracking-tight text-rose-600 dark:text-rose-400">
-              {formatMoney(owe, settings.currency)}
-            </p>
-          </div>
-        </div>
+        <SummaryMetrics
+          className="mt-4"
+          left={{
+            label: "To Receive",
+            value: formatMoney(receive, settings.currency),
+            tone: "positive",
+          }}
+          right={{
+            label: "To Pay",
+            value: formatMoney(owe, settings.currency),
+            tone: "negative",
+          }}
+        />
       </header>
 
       <main className="space-y-3 px-5 pb-16 pt-1">
