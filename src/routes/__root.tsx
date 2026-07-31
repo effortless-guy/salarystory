@@ -17,6 +17,7 @@ import { InstallBanner } from "../components/InstallBanner";
 import { Toaster } from "../components/ui/sonner";
 import { Reminders } from "../components/Reminders";
 import { useSettings } from "../lib/finance-store";
+import { registerServiceWorker } from "../lib/register-sw";
 
 function NotFoundComponent() {
   return (
@@ -93,7 +94,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "A calm, precise personal finance tracker for monthly salary, transactions and subscriptions." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -143,6 +143,9 @@ function RootComponent() {
 
 function AppShell() {
   useSettings(); // applies theme class
+  useEffect(() => {
+    registerServiceWorker();
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SplashScreen />

@@ -140,52 +140,7 @@ function loadJSON<T>(key: string, fallback: T): T {
 }
 
 function seed(): NetWorthData {
-  const now = new Date();
-  const m0 = monthKey(now);
-  const m1 = shiftMonth(m0, -1);
-  const m2 = shiftMonth(m0, -2);
-  const mk = (month: string, value: number, contribution?: number): MonthEntry => ({
-    id: uid(),
-    month,
-    value,
-    contribution,
-  });
-  const at = now.toISOString();
-  return {
-    assets: [
-      {
-        id: uid(),
-        name: "Mutual Funds",
-        type: "Mutual Funds",
-        createdAt: at,
-        recurring: { amount: 15000, day: 5, startMonth: m2 },
-        entries: [mk(m2, 815000, 15000), mk(m1, 829500, 15000), mk(m0, 842000, 15000)],
-      },
-      {
-        id: uid(),
-        name: "PPF",
-        type: "PPF",
-        createdAt: at,
-        recurring: { amount: 5000, day: 5, startMonth: m2 },
-        entries: [mk(m2, 410000, 5000), mk(m1, 415500, 5000), mk(m0, 421000, 5000)],
-      },
-      {
-        id: uid(),
-        name: "Savings Account",
-        type: "Savings Account",
-        createdAt: at,
-        entries: [mk(m1, 180000), mk(m0, 192000)],
-      },
-      {
-        id: uid(),
-        name: "Gold",
-        type: "Gold",
-        createdAt: at,
-        entries: [mk(m1, 268000), mk(m0, 275000)],
-      },
-    ],
-    activity: [],
-  };
+  return { assets: [], activity: [] };
 }
 
 export function useNetWorth() {
