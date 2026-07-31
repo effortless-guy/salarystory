@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { getCategoryIcon } from "../lib/category-icons";
+import { HeaderAction } from "../components/HeaderAction";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -81,31 +82,24 @@ function SalaryPage() {
             onYearChange={s.setYear}
             onAddYear={s.addYear}
           />
-          <div className="-mr-1 flex shrink-0 items-center gap-1">
-            <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
-            <button
-              type="button"
-              aria-label="Add category"
-              onClick={() => setAddCatOpen(true)}
-              className="tap flex size-9 items-center justify-center rounded-full border border-border bg-muted/25 text-foreground transition-colors duration-300 ease-out hover:bg-accent/60"
-            >
-              <Plus className="h-[18px] w-[18px]" strokeWidth={2} />
-            </button>
-          </div>
+          <HeaderAction icon={Plus} label="Add Category" onClick={() => setAddCatOpen(true)} />
         </div>
-        <button
-          type="button"
-          onClick={() => setSalaryOpen(true)}
-          className="tap mt-2.5 -ml-1 flex items-baseline gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-accent/50"
-        >
-          <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-            Salary
-          </span>
-          <span className="num text-sm font-medium">
-            {income === undefined ? "Set salary" : formatMoney(income, settings.currency)}
-          </span>
-          <Pencil className="icon-quiet h-3 w-3" />
-        </button>
+        <div className="mt-2.5 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setSalaryOpen(true)}
+            className="tap -ml-1 flex items-baseline gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-accent/50"
+          >
+            <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+              Salary
+            </span>
+            <span className="num text-sm font-medium">
+              {income === undefined ? "Set salary" : formatMoney(income, settings.currency)}
+            </span>
+            <Pencil className="icon-quiet h-3 w-3" />
+          </button>
+          <ImportTemplate onImport={s.importMonthTemplate} data={s.data} currentY={s.year} />
+        </div>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
             <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
@@ -564,10 +558,9 @@ function ImportTemplate({
       <DialogTrigger asChild>
         <button
           type="button"
-          aria-label="Import month template"
-          className="tap flex size-9 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors duration-300 ease-out hover:bg-accent/60 hover:text-foreground"
+          className="tap inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-muted/25 px-3.5 text-[13px] font-medium tracking-tight text-muted-foreground transition-colors duration-300 ease-out hover:bg-accent/60 hover:text-foreground"
         >
-          <Copy className="h-[17px] w-[17px]" strokeWidth={1.75} />
+          <Copy className="h-[15px] w-[15px]" strokeWidth={1.75} /> Import
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-sm">
