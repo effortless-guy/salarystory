@@ -274,11 +274,13 @@ function NewSubDialog({
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
+  const [lastPaid, setLastPaid] = useState("");
 
   const reset = () => {
     setName("");
     setPrice("");
     setCycle("monthly");
+    setLastPaid("");
   };
 
   return (
@@ -326,6 +328,16 @@ function NewSubDialog({
               </Select>
             </div>
           </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs uppercase tracking-widest text-muted-foreground">
+              Last payment
+            </Label>
+            <Input
+              type="date"
+              value={lastPaid}
+              onChange={(e) => setLastPaid(e.target.value)}
+            />
+          </div>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
@@ -333,7 +345,12 @@ function NewSubDialog({
             onClick={() => {
               const p = parseFloat(price);
               if (name.trim() && !Number.isNaN(p)) {
-                onSave({ name: name.trim(), price: p, cycle });
+                onSave({
+                  name: name.trim(),
+                  price: p,
+                  cycle,
+                  lastPaid: lastPaid || undefined,
+                });
                 reset();
               }
             }}
