@@ -11,6 +11,17 @@ import {
 } from "../components/ui/select";
 import { Moon, Sun, Download, Upload } from "lucide-react";
 import { Button } from "../components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../components/ui/alert-dialog";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -206,29 +217,36 @@ function SettingsPage() {
                 Permanently deletes everything stored on this device. This cannot be undone.
               </p>
             </div>
-            <Button
-              variant="destructive"
-              className="tap h-11 w-full rounded-xl"
-              onClick={() => {
-                if (confirm("Reset all data? This cannot be undone.")) {
-                  localStorage.clear();
-                  location.reload();
-                }
-              }}
-            >
-              Reset all data
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" className="tap h-11 w-full rounded-xl">
+                  Reset all data
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent className="rounded-2xl">
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Reset all data?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This permanently deletes salary, subscriptions, KhataBook and net worth
+                    data stored on this device. This cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel className="tap rounded-xl">Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    className="tap rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                    onClick={() => {
+                      localStorage.clear();
+                      location.reload();
+                    }}
+                  >
+                    Reset
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </section>
-
-        <Section title="About">
-          <Row label="App">
-            <span className="text-sm text-muted-foreground">Ledger</span>
-          </Row>
-          <Row label="Version">
-            <span className="num text-sm text-muted-foreground">1.0.0</span>
-          </Row>
-        </Section>
       </main>
     </div>
   );
