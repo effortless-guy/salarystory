@@ -154,8 +154,10 @@ function SubRow({
   const [name, setName] = useState(sub.name);
   const [price, setPrice] = useState(String(sub.price));
   const [cycle, setCycle] = useState<BillingCycle>(sub.cycle);
+  const [lastPaid, setLastPaid] = useState(sub.lastPaid ?? "");
 
   const monthly = monthlyEquivalent(sub);
+  const renewal = nextRenewal({ ...sub });
 
   if (editing) {
     return (
@@ -169,7 +171,12 @@ function SubRow({
             onClick={() => {
               const p = parseFloat(price);
               if (name.trim() && !Number.isNaN(p)) {
-                onUpdate({ name: name.trim(), price: p, cycle });
+                onUpdate({
+                  name: name.trim(),
+                  price: p,
+                  cycle,
+                  lastPaid: lastPaid || undefined,
+                });
                 setEditing(false);
               }
             }}
@@ -199,6 +206,17 @@ function SubRow({
             </SelectContent>
           </Select>
         </div>
+        <div className="space-y-1">
+          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">
+            Last payment
+          </Label>
+          <Input
+            type="date"
+            value={lastPaid}
+            onChange={(e) => setLastPaid(e.target.value)}
+            className="h-8"
+          />
+        </div>
       </li>
     );
   }
@@ -212,8 +230,11 @@ function SubRow({
         <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
           {sub.name}
         </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+        <p className="num mt-0.5 text-[11px] text-muted-foreground/80">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
+        </p>
+        <p className="mt-0.5 text-[11px] text-muted-foreground/60">
+          {renewal ? `Next renewal: ${formatRenewal(renewal)}` : "No payment date set"}
         </p>
       </button>
       <div className="flex shrink-0 items-center gap-0.5 pl-3">
