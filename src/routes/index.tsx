@@ -116,7 +116,6 @@ function SalaryPage() {
                 : income - monthTotal < 0
                   ? "negative"
                   : "positive",
-            onClick: () => setSalaryOpen(true),
           }}
         />
       </header>
