@@ -26,9 +26,9 @@ import {
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — Ledger" },
+      { title: "Settings — Personal Finance" },
       { name: "description", content: "Customize currency, theme, language and notifications." },
-      { property: "og:title", content: "Settings — Ledger" },
+      { property: "og:title", content: "Settings — Personal Finance" },
       { property: "og:description", content: "Customize currency, theme, language and notifications." },
     ],
   }),
@@ -86,7 +86,7 @@ function SettingsPage() {
       for (const k of keys) localStorage.setItem(k, parsed[k]);
       location.reload();
     } catch {
-      alert("That file isn't a valid Ledger backup.");
+      alert("That file isn't a valid Personal Finance backup.");
     }
   };
 

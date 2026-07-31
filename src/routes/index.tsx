@@ -38,9 +38,9 @@ import { SummaryMetrics } from "../components/SummaryMetrics";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Salary — Ledger" },
+      { title: "Salary — Personal Finance" },
       { name: "description", content: "Track monthly income and expenses by category." },
-      { property: "og:title", content: "Salary — Ledger" },
+      { property: "og:title", content: "Salary — Personal Finance" },
       { property: "og:description", content: "Track monthly income and expenses by category." },
     ],
   }),

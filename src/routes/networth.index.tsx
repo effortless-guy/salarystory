@@ -35,12 +35,12 @@ import {
 export const Route = createFileRoute("/networth/")({
   head: () => ({
     meta: [
-      { title: "Net Worth — Ledger" },
+      { title: "Net Worth — Personal Finance" },
       {
         name: "description",
         content: "Track assets, monthly contributions and net worth by hand.",
       },
-      { property: "og:title", content: "Net Worth — Ledger" },
+      { property: "og:title", content: "Net Worth — Personal Finance" },
       {
         property: "og:description",
         content: "Track assets, monthly contributions and net worth by hand.",
