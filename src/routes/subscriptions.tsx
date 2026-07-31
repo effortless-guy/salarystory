@@ -222,42 +222,49 @@ function SubRow({
   }
 
   return (
-    <li className="flex items-start justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
+    <li className="flex items-center gap-3 rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
       <button
         onClick={() => setEditing(true)}
-        className="tap min-h-11 min-w-0 flex-1 text-left"
+        className="tap min-w-0 flex-1 text-left"
       >
         <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
           {sub.name}
         </p>
-        <p className="num mt-0.5 text-[11px] text-muted-foreground/80">
+        <p className="num mt-1 text-[11px] leading-tight text-muted-foreground/80">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
         </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground/60">
-          {renewal ? `Next renewal: ${formatRenewal(renewal)}` : "No payment date set"}
-        </p>
       </button>
-      <div className="flex shrink-0 items-center gap-0.5 pl-3 pt-0.5">
-        <div className="flex items-baseline justify-end gap-1">
-          <span className="money text-[15px] font-semibold tracking-tight">
+      <button
+        onClick={() => setEditing(true)}
+        className="tap shrink-0 text-right"
+      >
+        <p className="flex items-baseline justify-end gap-1 leading-tight">
+          <span className="num text-[15px] font-semibold tracking-tight">
             {formatMoney(monthly, currency)}
           </span>
           <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground/60">
             /mo
           </span>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Edit subscription"
-          className="icon-quiet tap h-7 w-7 hover:bg-accent/60"
-          onClick={() => setEditing(true)}
-        >
-          <Pencil className="h-3 w-3" />
-        </Button>
-      </div>
+        </p>
+        <p className="num mt-1 text-[11px] leading-tight text-muted-foreground/60">
+          Next: {renewal ? formatRenewalShort(renewal) : "--"}
+        </p>
+      </button>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Edit subscription"
+        className="icon-quiet tap -mr-1.5 h-7 w-7 shrink-0 hover:bg-accent/60"
+        onClick={() => setEditing(true)}
+      >
+        <Pencil className="h-3 w-3" />
+      </Button>
     </li>
   );
+}
+
+function formatRenewalShort(date: Date) {
+  return date.toLocaleDateString(undefined, { day: "2-digit", month: "short" });
 }
 
 function NewSubDialog({
