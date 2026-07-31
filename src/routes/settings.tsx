@@ -163,41 +163,72 @@ function SettingsPage() {
         </Section>
 
         <Section title="Data">
-          <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+          <div className="space-y-3 px-4 py-3.5">
             <div className="min-w-0">
               <Label className="text-sm font-medium">Backup & restore</Label>
               <p className="mt-0.5 text-[11px] text-muted-foreground/70">
-                Export everything (salary, subscriptions, khatabook, net worth) as a file
+                Export everything (salary, subscriptions, KhataBook, net worth) as a file
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <button onClick={backup} className="tap text-sm font-medium hover:opacity-80">
+            <div className="space-y-2">
+              <Button onClick={backup} className="tap h-11 w-full rounded-xl">
+                <Download className="h-4 w-4" />
                 Backup
-              </button>
-              <label className="tap cursor-pointer text-sm font-medium hover:opacity-80">
-                Restore
-                <input type="file" accept="application/json" className="hidden" onChange={restore} />
-              </label>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="tap h-11 w-full rounded-xl"
+              >
+                <label className="cursor-pointer">
+                  <Upload className="h-4 w-4" />
+                  Restore
+                  <input
+                    type="file"
+                    accept="application/json"
+                    className="hidden"
+                    onChange={restore}
+                  />
+                </label>
+              </Button>
             </div>
           </div>
-          <div className="px-4 py-3.5">
-            <button
+        </Section>
+
+        <section className="space-y-2.5">
+          <h2 className="px-1 text-[10px] font-semibold uppercase tracking-widest text-destructive/80">
+            Danger zone
+          </h2>
+          <div className="space-y-3 overflow-hidden rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3.5">
+            <div className="min-w-0">
+              <Label className="text-sm font-medium text-destructive">Reset all data</Label>
+              <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+                Permanently deletes everything stored on this device. This cannot be undone.
+              </p>
+            </div>
+            <Button
+              variant="destructive"
+              className="tap h-11 w-full rounded-xl"
               onClick={() => {
                 if (confirm("Reset all data? This cannot be undone.")) {
                   localStorage.clear();
                   location.reload();
                 }
               }}
-              className="tap text-sm font-medium text-destructive hover:opacity-80"
             >
               Reset all data
-            </button>
+            </Button>
           </div>
-        </Section>
+        </section>
 
-        <p className="pt-2 text-center text-[10px] uppercase tracking-widest text-muted-foreground/70">
-          Ledger · v1.0
-        </p>
+        <Section title="About">
+          <Row label="App">
+            <span className="text-sm text-muted-foreground">Ledger</span>
+          </Row>
+          <Row label="Version">
+            <span className="num text-sm text-muted-foreground">1.0.0</span>
+          </Row>
+        </Section>
       </main>
     </div>
   );
