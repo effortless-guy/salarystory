@@ -26,6 +26,8 @@ export type Settings = {
   theme: "light" | "dark";
   language: string;
   notifications: boolean;
+  /** how many days before a due date to remind (1-7) */
+  reminderLeadDays?: number;
   showWeeklyTotal?: boolean;
   showYearlyTotal?: boolean;
 };
