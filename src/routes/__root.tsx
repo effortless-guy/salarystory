@@ -17,6 +17,7 @@ import { InstallBanner } from "../components/InstallBanner";
 import { Toaster } from "../components/ui/sonner";
 import { Reminders } from "../components/Reminders";
 import { useSettings } from "../lib/finance-store";
+import { registerServiceWorker } from "../lib/register-sw";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,9 @@ function RootComponent() {
 
 function AppShell() {
   useSettings(); // applies theme class
+  useEffect(() => {
+    registerServiceWorker();
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SplashScreen />
