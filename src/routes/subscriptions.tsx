@@ -32,9 +32,9 @@ import { HeaderAction } from "../components/HeaderAction";
 export const Route = createFileRoute("/subscriptions")({
   head: () => ({
     meta: [
-      { title: "Subscriptions — Ledger" },
+      { title: "Subscriptions — Personal Finance" },
       { name: "description", content: "Track subscriptions with monthly-normalized costs." },
-      { property: "og:title", content: "Subscriptions — Ledger" },
+      { property: "og:title", content: "Subscriptions — Personal Finance" },
       { property: "og:description", content: "Track subscriptions with monthly-normalized costs." },
     ],
   }),
