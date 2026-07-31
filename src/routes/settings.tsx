@@ -47,6 +47,37 @@ const LANGUAGES = [
 
 function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
+
+  const backup = () => {
+    const dump: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("pft.")) dump[key] = localStorage.getItem(key) ?? "";
+    }
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ledger-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const restore = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text()) as Record<string, string>;
+      const keys = Object.keys(parsed).filter((k) => k.startsWith("pft."));
+      if (keys.length === 0) throw new Error("empty");
+      for (const k of keys) localStorage.setItem(k, parsed[k]);
+      location.reload();
+    } catch {
+      alert("That file isn't a valid Ledger backup.");
+    }
+  };
+
   if (!hydrated) return <div className="p-6 text-muted-foreground">Loading…</div>;
 
   return (
@@ -131,6 +162,23 @@ function SettingsPage() {
         </Section>
 
         <Section title="Data">
+          <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+            <div className="min-w-0">
+              <Label className="text-sm font-medium">Backup & restore</Label>
+              <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+                Export everything (salary, subscriptions, khatabook, net worth) as a file
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button onClick={backup} className="tap text-sm font-medium hover:opacity-80">
+                Backup
+              </button>
+              <label className="tap cursor-pointer text-sm font-medium hover:opacity-80">
+                Restore
+                <input type="file" accept="application/json" className="hidden" onChange={restore} />
+              </label>
+            </div>
+          </div>
           <div className="px-4 py-3.5">
             <button
               onClick={() => {
