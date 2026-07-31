@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomTabs } from "../components/BottomTabs";
+import { SplashScreen } from "../components/SplashScreen";
 import { useSettings } from "../lib/finance-store";
 
 function NotFoundComponent() {
@@ -140,6 +141,7 @@ function AppShell() {
   useSettings(); // applies theme class
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SplashScreen />
       <div className="mx-auto max-w-md pb-24">
         <Outlet />
       </div>

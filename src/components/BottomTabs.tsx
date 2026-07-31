@@ -4,7 +4,7 @@ import { Wallet, Repeat, BookUser, PiggyBank, Settings as SettingsIcon } from "l
 const tabs = [
   { to: "/", label: "Salary", icon: Wallet, exact: true },
   { to: "/subscriptions", label: "Subs", icon: Repeat, exact: false },
-  { to: "/khatabook", label: "KhataBook", icon: BookUser, exact: false },
+  { to: "/khatabook", label: "Khata", icon: BookUser, exact: false },
   { to: "/networth", label: "Net Worth", icon: PiggyBank, exact: false },
   { to: "/settings", label: "Settings", icon: SettingsIcon, exact: false },
 ] as const;
