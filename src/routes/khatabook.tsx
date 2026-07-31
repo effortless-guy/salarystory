@@ -31,7 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Fab } from "../components/Fab";
+import { HeaderAction } from "../components/HeaderAction";
 
 export const Route = createFileRoute("/khatabook")({
   head: () => ({
@@ -74,9 +74,12 @@ function KhatabookPage() {
   return (
     <div>
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
-        <h1 className="text-2xl font-semibold leading-none tracking-tight">
-          Khatabook
-        </h1>
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">
+            Khatabook
+          </h1>
+          <HeaderAction icon={Plus} label="Add Person" onClick={() => setAddOpen(true)} />
+        </div>
         <div className="mt-4 grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-border bg-muted/25 px-4 py-3">
             <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
@@ -112,8 +115,6 @@ function KhatabookPage() {
           />
         ))}
       </main>
-
-      <Fab label="Add person" onClick={() => setAddOpen(true)} />
 
       <Dialog
         open={addOpen}
