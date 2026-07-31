@@ -5,6 +5,8 @@ import {
   useSubscriptions,
   useSettings,
   monthlyEquivalent,
+  nextRenewal,
+  formatRenewal,
   formatMoney,
   type BillingCycle,
   type Subscription,
@@ -152,8 +154,10 @@ function SubRow({
   const [name, setName] = useState(sub.name);
   const [price, setPrice] = useState(String(sub.price));
   const [cycle, setCycle] = useState<BillingCycle>(sub.cycle);
+  const [lastPaid, setLastPaid] = useState(sub.lastPaid ?? "");
 
   const monthly = monthlyEquivalent(sub);
+  const renewal = nextRenewal({ ...sub });
 
   if (editing) {
     return (
@@ -167,7 +171,12 @@ function SubRow({
             onClick={() => {
               const p = parseFloat(price);
               if (name.trim() && !Number.isNaN(p)) {
-                onUpdate({ name: name.trim(), price: p, cycle });
+                onUpdate({
+                  name: name.trim(),
+                  price: p,
+                  cycle,
+                  lastPaid: lastPaid || undefined,
+                });
                 setEditing(false);
               }
             }}
@@ -197,12 +206,23 @@ function SubRow({
             </SelectContent>
           </Select>
         </div>
+        <div className="space-y-1">
+          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">
+            Last payment
+          </Label>
+          <Input
+            type="date"
+            value={lastPaid}
+            onChange={(e) => setLastPaid(e.target.value)}
+            className="h-8"
+          />
+        </div>
       </li>
     );
   }
 
   return (
-    <li className="flex items-center justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
+    <li className="flex items-start justify-between rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
       <button
         onClick={() => setEditing(true)}
         className="tap min-h-11 min-w-0 flex-1 text-left"
@@ -210,11 +230,14 @@ function SubRow({
         <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
           {sub.name}
         </p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground/70">
+        <p className="num mt-0.5 text-[11px] text-muted-foreground/80">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
         </p>
+        <p className="mt-0.5 text-[11px] text-muted-foreground/60">
+          {renewal ? `Next renewal: ${formatRenewal(renewal)}` : "No payment date set"}
+        </p>
       </button>
-      <div className="flex shrink-0 items-center gap-0.5 pl-3">
+      <div className="flex shrink-0 items-center gap-0.5 pl-3 pt-0.5">
         <div className="flex items-baseline justify-end gap-1">
           <span className="money text-[15px] font-semibold tracking-tight">
             {formatMoney(monthly, currency)}
@@ -251,11 +274,13 @@ function NewSubDialog({
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
+  const [lastPaid, setLastPaid] = useState("");
 
   const reset = () => {
     setName("");
     setPrice("");
     setCycle("monthly");
+    setLastPaid("");
   };
 
   return (
@@ -303,6 +328,16 @@ function NewSubDialog({
               </Select>
             </div>
           </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs uppercase tracking-widest text-muted-foreground">
+              Last payment
+            </Label>
+            <Input
+              type="date"
+              value={lastPaid}
+              onChange={(e) => setLastPaid(e.target.value)}
+            />
+          </div>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
@@ -310,7 +345,12 @@ function NewSubDialog({
             onClick={() => {
               const p = parseFloat(price);
               if (name.trim() && !Number.isNaN(p)) {
-                onSave({ name: name.trim(), price: p, cycle });
+                onSave({
+                  name: name.trim(),
+                  price: p,
+                  cycle,
+                  lastPaid: lastPaid || undefined,
+                });
                 reset();
               }
             }}
