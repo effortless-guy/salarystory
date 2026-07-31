@@ -361,11 +361,17 @@ export function useSalary() {
 
 export function useSubscriptions() {
   const [subs, setSubs, hydrated] = usePersisted<Subscription[]>(SUBS_KEY, () => [
-    { id: uid(), name: "Netflix", price: 15.99, cycle: "monthly" },
-    { id: uid(), name: "Spotify", price: 9.99, cycle: "monthly" },
-    { id: uid(), name: "iCloud+", price: 2.99, cycle: "monthly" },
-    { id: uid(), name: "Adobe Creative Cloud", price: 599.88, cycle: "yearly" },
-    { id: uid(), name: "Gym", price: 240, cycle: "quarterly" },
+    { id: uid(), name: "Netflix", price: 15.99, cycle: "monthly", lastPaid: daysAgoISO(12) },
+    { id: uid(), name: "Spotify", price: 9.99, cycle: "monthly", lastPaid: daysAgoISO(3) },
+    { id: uid(), name: "iCloud+", price: 2.99, cycle: "monthly", lastPaid: daysAgoISO(20) },
+    {
+      id: uid(),
+      name: "Adobe Creative Cloud",
+      price: 599.88,
+      cycle: "yearly",
+      lastPaid: daysAgoISO(120),
+    },
+    { id: uid(), name: "Gym", price: 240, cycle: "quarterly", lastPaid: daysAgoISO(40) },
   ]);
 
   const add = (s: Omit<Subscription, "id">) =>
