@@ -284,7 +284,7 @@ function PersonBlock({
         }`}
       >
         <div className="overflow-hidden">
-          <ul className="space-y-0.5 border-t border-border pl-12 pt-2">
+          <ul className="space-y-0.5 border-t border-border pl-12 pr-1 pt-2">
             {person.entries.map((e) => (
               <li key={e.id}>
                 <div className="tap -mx-2 flex min-h-11 items-center justify-between gap-3 rounded-lg px-2 py-1.5 hover:bg-accent/50">
@@ -319,13 +319,15 @@ function PersonBlock({
               </li>
             ))}
           </ul>
-          <Button
-            variant="ghost"
-            className="tap mt-1 h-11 w-full justify-start px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
-            onClick={() => setEntryOpen(true)}
-          >
-            Add entry
-          </Button>
+          <div className="pl-12">
+            <button
+              type="button"
+              onClick={() => setEntryOpen(true)}
+              className="tap flex min-h-11 items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
+              <Plus className="h-3 w-3" /> Add entry
+            </button>
+          </div>
         </div>
       </div>
 

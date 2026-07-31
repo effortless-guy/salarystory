@@ -325,7 +325,7 @@ function CategoryBlock({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="space-y-0.5 border-t border-border pl-12 pt-2">
+          <div className="space-y-0.5 border-t border-border pl-12 pr-8 pt-2">
           {category.transactions.map((t) => (
             <TransactionRow
               key={t.id}
