@@ -17,6 +17,8 @@ export type Subscription = {
   name: string;
   price: number;
   cycle: BillingCycle;
+  /** ISO date (YYYY-MM-DD) of the last payment */
+  lastPaid?: string;
 };
 
 export type Settings = {
