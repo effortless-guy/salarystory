@@ -77,7 +77,7 @@ function KhatabookPage() {
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-2xl font-semibold leading-none tracking-tight">
-            Khatabook
+            KhataBook
           </h1>
           <HeaderAction icon={Plus} label="Add Person" onClick={() => setAddOpen(true)} />
         </div>
