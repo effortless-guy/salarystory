@@ -7,7 +7,6 @@
  * restores are downloaded here and validated/applied in the browser.
  */
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { DRIVE_FOLDER_NAME, driveBackupFileName, type DriveBackupFile } from "./drive";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/google_drive";
@@ -86,7 +85,12 @@ export const getDriveStatus = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const uploadDriveBackup = createServerFn({ method: "POST" })
-  .inputValidator((data) => z.object({ content: z.string().min(2) }).parse(data))
+  .inputValidator((data: { content: string }) => {
+    if (!data || typeof data.content !== "string" || data.content.length < 2) {
+      throw new Error("Backup content is missing.");
+    }
+    return data;
+  })
   .handler(async ({ data }) => {
     const folderId = await ensureFolder();
     const name = driveBackupFileName();
@@ -132,7 +136,12 @@ export const listDriveBackups = createServerFn({ method: "GET" }).handler(async 
 });
 
 export const downloadDriveBackup = createServerFn({ method: "POST" })
-  .inputValidator((data) => z.object({ fileId: z.string().min(1) }).parse(data))
+  .inputValidator((data: { fileId: string }) => {
+    if (!data || typeof data.fileId !== "string" || !data.fileId) {
+      throw new Error("No backup selected.");
+    }
+    return data;
+  })
   .handler(async ({ data }) => {
     const res = await driveFetch(
       `/drive/v3/files/${encodeURIComponent(data.fileId)}?alt=media`,
