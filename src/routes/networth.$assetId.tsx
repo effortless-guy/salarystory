@@ -131,9 +131,9 @@ function AssetDetailPage() {
       <main className="space-y-3 px-5 pb-16 pt-1">
         {asset.recurring && (
           <section className="rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+            <h2 className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
               Recurring contribution
-            </p>
+            </h2>
             <p className="mt-1.5 text-[15px] font-semibold tracking-tight">
               {formatMoney(asset.recurring.amount, settings.currency)}
               <span className="ml-2 text-[11px] font-normal text-muted-foreground/70">
@@ -144,9 +144,9 @@ function AssetDetailPage() {
         )}
 
         <section className="rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
-          <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+          <h2 className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
             Monthly history
-          </p>
+          </h2>
           <ul className="mt-2 space-y-0.5">
             {history.length === 0 && (
               <li className="py-4 text-center text-sm text-muted-foreground/70">
@@ -198,9 +198,9 @@ function AssetDetailPage() {
 
         {asset.notes && (
           <section className="rounded-2xl border border-border bg-muted/25 px-4 py-3.5">
-            <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+            <h2 className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
               Notes
-            </p>
+            </h2>
             <p className="mt-1.5 text-sm text-muted-foreground">{asset.notes}</p>
           </section>
         )}
