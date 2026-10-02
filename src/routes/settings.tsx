@@ -31,22 +31,14 @@ import {
   serializeBackup,
 } from "../lib/backup";
 import { toast } from "sonner";
-import {
-  DEFAULT_LEAD_DAYS,
-  LEAD_DAY_OPTIONS,
-  getLeadDays,
-  notificationPermission,
-  requestNotificationPermission,
-} from "../lib/notifications";
-import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Settings — Personal Finance" },
-      { name: "description", content: "Customize currency, theme, language and notifications." },
+      { name: "description", content: "Customize currency, theme, language and data backup." },
       { property: "og:title", content: "Settings — Personal Finance" },
-      { property: "og:description", content: "Customize currency, theme, language and notifications." },
+      { property: "og:description", content: "Customize currency, theme, language and data backup." },
     ],
   }),
   component: SettingsPage,
@@ -76,29 +68,6 @@ const LANGUAGES = [
 
 function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
-  const [permission, setPermission] = useState<NotificationPermission | "unsupported">(
-    "default",
-  );
-
-  useEffect(() => setPermission(notificationPermission()), []);
-
-  const toggleNotifications = async (checked: boolean) => {
-    if (checked && notificationPermission() === "default") {
-      const result = await requestNotificationPermission();
-      setPermission(result);
-      if (result === "denied") {
-        toast.error("Notifications are blocked in your browser settings.");
-      }
-    }
-    setSettings({ ...settings, notifications: checked });
-  };
-
-  const permissionNote =
-    permission === "denied"
-      ? "Blocked by the browser — reminders show inside the app instead."
-      : permission === "unsupported"
-        ? "This browser can't show system notifications — reminders show inside the app."
-        : "Subscription renewals and recurring contributions";
 
   const backup = () => {
     const now = new Date();
