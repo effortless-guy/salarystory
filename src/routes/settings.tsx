@@ -31,6 +31,7 @@ import {
   serializeBackup,
 } from "../lib/backup";
 import { toast } from "sonner";
+import { DriveBackup } from "../components/DriveBackup";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
