@@ -31,6 +31,7 @@ import {
   serializeBackup,
 } from "../lib/backup";
 import { toast } from "sonner";
+import { DriveBackup } from "../components/DriveBackup";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -202,6 +203,7 @@ function SettingsPage() {
               </Button>
             </div>
           </div>
+          <DriveBackup />
         </Section>
 
         <section className="space-y-2.5">
