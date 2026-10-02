@@ -370,6 +370,14 @@ function NewSubDialog({
               onChange={(e) => setLastPaid(e.target.value)}
             />
           </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs uppercase tracking-widest text-muted-foreground">Notes</Label>
+            <Input
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Account hint, renewal caveat…"
+            />
+          </div>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
@@ -382,6 +390,7 @@ function NewSubDialog({
                   price: p,
                   cycle,
                   lastPaid: lastPaid || undefined,
+                  notes: notes.trim() || undefined,
                 });
                 reset();
               }
