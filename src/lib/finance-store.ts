@@ -19,6 +19,8 @@ export type Subscription = {
   cycle: BillingCycle;
   /** ISO date (YYYY-MM-DD) of the last payment */
   lastPaid?: string;
+  /** Free-form note (account hints, renewal caveats, etc.) */
+  notes?: string;
 };
 
 export type Settings = {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Trash2, Pencil, Check, X, Plus } from "lucide-react";
+import { Trash2, Pencil, Check, X, Plus, Star } from "lucide-react";
 import {
   useSubscriptions,
   useSettings,
@@ -154,6 +154,7 @@ function SubRow({
   const [price, setPrice] = useState(String(sub.price));
   const [cycle, setCycle] = useState<BillingCycle>(sub.cycle);
   const [lastPaid, setLastPaid] = useState(sub.lastPaid ?? "");
+  const [notes, setNotes] = useState(sub.notes ?? "");
 
   const monthly = monthlyEquivalent(sub);
   const renewal = nextRenewal({ ...sub });
@@ -175,6 +176,7 @@ function SubRow({
                   price: p,
                   cycle,
                   lastPaid: lastPaid || undefined,
+                  notes: notes.trim() || undefined,
                 });
                 setEditing(false);
               }
@@ -216,6 +218,17 @@ function SubRow({
             className="h-8"
           />
         </div>
+        <div className="space-y-1">
+          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">
+            Notes
+          </Label>
+          <Input
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Account hint, renewal caveat…"
+            className="h-8"
+          />
+        </div>
       </li>
     );
   }
@@ -226,12 +239,23 @@ function SubRow({
         onClick={() => setEditing(true)}
         className="tap min-w-0 flex-1 text-left"
       >
-        <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
-          {sub.name}
+        <p className="flex items-center gap-1.5 truncate text-[15px] font-semibold leading-tight tracking-tight">
+          <span className="truncate">{sub.name}</span>
+          {sub.notes && (
+            <Star
+              className="h-3 w-3 shrink-0 fill-amber-400/80 text-amber-400/80"
+              aria-label="Has notes"
+            />
+          )}
         </p>
         <p className="num mt-1 text-[11px] leading-tight text-muted-foreground/80">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
         </p>
+        {sub.notes && (
+          <p className="mt-1 truncate text-[11px] leading-tight text-muted-foreground/60">
+            {sub.notes}
+          </p>
+        )}
       </button>
       <button
         onClick={() => setEditing(true)}
@@ -281,12 +305,14 @@ function NewSubDialog({
   const [price, setPrice] = useState("");
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const [lastPaid, setLastPaid] = useState("");
+  const [notes, setNotes] = useState("");
 
   const reset = () => {
     setName("");
     setPrice("");
     setCycle("monthly");
     setLastPaid("");
+    setNotes("");
   };
 
   return (
@@ -344,6 +370,14 @@ function NewSubDialog({
               onChange={(e) => setLastPaid(e.target.value)}
             />
           </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs uppercase tracking-widest text-muted-foreground">Notes</Label>
+            <Input
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="Account hint, renewal caveat…"
+            />
+          </div>
         </div>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
@@ -356,6 +390,7 @@ function NewSubDialog({
                   price: p,
                   cycle,
                   lastPaid: lastPaid || undefined,
+                  notes: notes.trim() || undefined,
                 });
                 reset();
               }
