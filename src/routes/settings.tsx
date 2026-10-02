@@ -152,37 +152,6 @@ function SettingsPage() {
           </Row>
         </Section>
 
-        <Section title="App">
-          <Row label="Reminders" description={permissionNote}>
-            <Switch
-              checked={settings.notifications !== false}
-              onCheckedChange={toggleNotifications}
-            />
-          </Row>
-          <Row
-            label="Remind me"
-            description="How early to warn before a due date"
-          >
-            <Select
-              value={String(getLeadDays(settings))}
-              onValueChange={(v) =>
-                setSettings({ ...settings, reminderLeadDays: Number(v) || DEFAULT_LEAD_DAYS })
-              }
-            >
-              <SelectTrigger className="w-36" disabled={settings.notifications === false}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {LEAD_DAY_OPTIONS.map((d) => (
-                  <SelectItem key={d} value={String(d)}>
-                    {d} day{d === 1 ? "" : "s"} before
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Row>
-        </Section>
-
         <Section title="Subscriptions">
           <Row label="Show weekly total" description="Display weekly total in Subscriptions header">
             <Switch
