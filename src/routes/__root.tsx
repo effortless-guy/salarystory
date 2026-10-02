@@ -15,7 +15,6 @@ import { BottomTabs } from "../components/BottomTabs";
 import { SplashScreen } from "../components/SplashScreen";
 import { InstallBanner } from "../components/InstallBanner";
 import { Toaster } from "../components/ui/sonner";
-import { Reminders } from "../components/Reminders";
 import { useSettings } from "../lib/finance-store";
 import { registerServiceWorker } from "../lib/register-sw";
 
@@ -154,7 +153,6 @@ function AppShell() {
         <Outlet />
       </div>
       <BottomTabs />
-      <Reminders />
       <Toaster position="top-center" />
     </div>
   );

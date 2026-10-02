@@ -25,9 +25,6 @@ export type Settings = {
   currency: string;
   theme: "light" | "dark";
   language: string;
-  notifications: boolean;
-  /** how many days before a due date to remind (1-7) */
-  reminderLeadDays?: number;
   showWeeklyTotal?: boolean;
   showYearlyTotal?: boolean;
 };
@@ -448,7 +445,6 @@ const defaultSettings: Settings = {
   currency: "₹",
   theme: "light",
   language: "en",
-  notifications: true,
   showWeeklyTotal: true,
   showYearlyTotal: true,
 };
