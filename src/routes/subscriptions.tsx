@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Trash2, Pencil, Check, X, Plus } from "lucide-react";
+import { Trash2, Pencil, Check, X, Plus, Star } from "lucide-react";
 import {
   useSubscriptions,
   useSettings,
@@ -154,6 +154,7 @@ function SubRow({
   const [price, setPrice] = useState(String(sub.price));
   const [cycle, setCycle] = useState<BillingCycle>(sub.cycle);
   const [lastPaid, setLastPaid] = useState(sub.lastPaid ?? "");
+  const [notes, setNotes] = useState(sub.notes ?? "");
 
   const monthly = monthlyEquivalent(sub);
   const renewal = nextRenewal({ ...sub });
@@ -175,6 +176,7 @@ function SubRow({
                   price: p,
                   cycle,
                   lastPaid: lastPaid || undefined,
+                  notes: notes.trim() || undefined,
                 });
                 setEditing(false);
               }
@@ -213,6 +215,17 @@ function SubRow({
             type="date"
             value={lastPaid}
             onChange={(e) => setLastPaid(e.target.value)}
+            className="h-8"
+          />
+        </div>
+        <div className="space-y-1">
+          <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">
+            Notes
+          </Label>
+          <Input
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Account hint, renewal caveat…"
             className="h-8"
           />
         </div>
