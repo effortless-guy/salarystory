@@ -239,12 +239,23 @@ function SubRow({
         onClick={() => setEditing(true)}
         className="tap min-w-0 flex-1 text-left"
       >
-        <p className="truncate text-[15px] font-semibold leading-tight tracking-tight">
-          {sub.name}
+        <p className="flex items-center gap-1.5 truncate text-[15px] font-semibold leading-tight tracking-tight">
+          <span className="truncate">{sub.name}</span>
+          {sub.notes && (
+            <Star
+              className="h-3 w-3 shrink-0 fill-amber-400/80 text-amber-400/80"
+              aria-label="Has notes"
+            />
+          )}
         </p>
         <p className="num mt-1 text-[11px] leading-tight text-muted-foreground/80">
           {formatMoney(sub.price, currency)} · {CYCLE_LABEL[sub.cycle]}
         </p>
+        {sub.notes && (
+          <p className="mt-1 truncate text-[11px] leading-tight text-muted-foreground/60">
+            {sub.notes}
+          </p>
+        )}
       </button>
       <button
         onClick={() => setEditing(true)}
@@ -294,12 +305,14 @@ function NewSubDialog({
   const [price, setPrice] = useState("");
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const [lastPaid, setLastPaid] = useState("");
+  const [notes, setNotes] = useState("");
 
   const reset = () => {
     setName("");
     setPrice("");
     setCycle("monthly");
     setLastPaid("");
+    setNotes("");
   };
 
   return (
