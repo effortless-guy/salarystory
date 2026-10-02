@@ -168,6 +168,7 @@ function SubRow({
             size="icon"
             variant="ghost"
             className="h-8 w-8"
+            aria-label="Save subscription"
             onClick={() => {
               const p = parseFloat(price);
               if (name.trim() && !Number.isNaN(p)) {
@@ -184,10 +185,22 @@ function SubRow({
           >
             <Check className="h-4 w-4" />
           </Button>
-          <Button size="icon" variant="ghost" className="h-8 w-8" onClick={onRemove}>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-8 w-8"
+            aria-label="Delete subscription"
+            onClick={onRemove}
+          >
             <Trash2 className="h-4 w-4" />
           </Button>
-          <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => setEditing(false)}>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-8 w-8"
+            aria-label="Cancel editing"
+            onClick={() => setEditing(false)}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>

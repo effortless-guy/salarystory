@@ -264,6 +264,7 @@ function CategoryBlock({
                   size="icon"
                   variant="ghost"
                   className="h-7 w-7"
+                  aria-label="Save category name"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (name.trim()) api.renameCategory(category.id, name.trim());
@@ -359,6 +360,7 @@ function CategoryBlock({
               <Button
                 size="icon"
                 className="h-8 w-8"
+                aria-label="Add transaction"
                 onClick={() => {
                   const a = parseFloat(txAmount);
                   if (txName.trim() && !Number.isNaN(a)) {
@@ -418,6 +420,7 @@ function TransactionRow({
           size="icon"
           variant="ghost"
           className="h-7 w-7"
+          aria-label="Save transaction"
           onClick={() => {
             const num = parseFloat(a);
             if (n.trim() && !Number.isNaN(num)) {
@@ -428,7 +431,13 @@ function TransactionRow({
         >
           <Check className="h-3.5 w-3.5" />
         </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={onDelete}>
+        <Button
+          size="icon"
+          variant="ghost"
+          className="h-7 w-7"
+          aria-label={`Delete transaction ${name}`}
+          onClick={onDelete}
+        >
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
       </div>
