@@ -43,6 +43,21 @@ export default defineConfig({
                 expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
               },
             },
+            {
+              // Google Fonts stylesheet — refresh in background, usable offline.
+              urlPattern: ({ url }: { url: URL }) => url.origin === "https://fonts.googleapis.com",
+              handler: "StaleWhileRevalidate",
+              options: { cacheName: "google-fonts-styles" },
+            },
+            {
+              // Google Fonts files — immutable, cache for a year.
+              urlPattern: ({ url }: { url: URL }) => url.origin === "https://fonts.gstatic.com",
+              handler: "CacheFirst",
+              options: {
+                cacheName: "google-fonts-files",
+                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              },
+            },
           ],
         },
       }),
