@@ -102,12 +102,12 @@ function SettingsPage() {
 
       <main className="space-y-8 px-5 pb-16 pt-1">
         <Section title="Display">
-          <Row label="Currency">
+          <Row label="Currency" htmlFor="currency-select">
             <Select
               value={settings.currency}
               onValueChange={(v) => setSettings({ ...settings, currency: v })}
             >
-              <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+              <SelectTrigger id="currency-select" className="w-36"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {CURRENCIES.map((c) => (
                   <SelectItem key={c.code} value={c.code}>{c.label}</SelectItem>
@@ -115,7 +115,7 @@ function SettingsPage() {
               </SelectContent>
             </Select>
           </Row>
-          <Row label="Theme">
+          <Row label="Theme" htmlFor="theme-dark">
             <div className="flex items-center gap-3">
               {settings.theme === "dark" ? (
                 <Moon className="h-4 w-4 text-muted-foreground" />
@@ -123,6 +123,7 @@ function SettingsPage() {
                 <Sun className="h-4 w-4 text-muted-foreground" />
               )}
               <Switch
+                id="theme-dark"
                 checked={settings.theme === "dark"}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, theme: checked ? "dark" : "light" })
@@ -139,16 +140,26 @@ function SettingsPage() {
         </Section>
 
         <Section title="Subscriptions">
-          <Row label="Show weekly total" description="Display weekly total in Subscriptions header">
+          <Row
+            label="Show weekly total"
+            description="Display weekly total in Subscriptions header"
+            htmlFor="show-weekly-total"
+          >
             <Switch
+              id="show-weekly-total"
               checked={settings.showWeeklyTotal !== false}
               onCheckedChange={(checked) =>
                 setSettings({ ...settings, showWeeklyTotal: checked })
               }
             />
           </Row>
-          <Row label="Show yearly total" description="Display yearly total in Subscriptions header">
+          <Row
+            label="Show yearly total"
+            description="Display yearly total in Subscriptions header"
+            htmlFor="show-yearly-total"
+          >
             <Switch
+              id="show-yearly-total"
               checked={settings.showYearlyTotal !== false}
               onCheckedChange={(checked) =>
                 setSettings({ ...settings, showYearlyTotal: checked })
@@ -253,16 +264,18 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Row({
   label,
   description,
+  htmlFor,
   children,
 }: {
   label: string;
   description?: string;
+  htmlFor?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex min-h-14 items-center justify-between gap-4 px-4 py-3.5">
       <div className="min-w-0">
-        <Label className="text-sm font-medium">{label}</Label>
+        <Label htmlFor={htmlFor} className="text-sm font-medium">{label}</Label>
         {description && (
           <p className="mt-0.5 text-[11px] text-muted-foreground/70">{description}</p>
         )}

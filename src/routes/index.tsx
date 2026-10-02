@@ -71,18 +71,20 @@ function SalaryPage() {
     <div>
       <header className="sticky top-0 z-10 bg-background/85 px-5 pt-8 pb-5 backdrop-blur-md">
         <div className="flex items-center justify-between gap-4">
-          <PeriodPicker
-            year={s.year}
-            month={s.month}
-            years={s.years}
-            months={s.months}
-            onMonthChange={(m) => {
-              s.ensureYearMonth(s.year, m);
-              s.setMonth(m);
-            }}
-            onYearChange={s.setYear}
-            onAddYear={s.addYear}
-          />
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">
+            <PeriodPicker
+              year={s.year}
+              month={s.month}
+              years={s.years}
+              months={s.months}
+              onMonthChange={(m) => {
+                s.ensureYearMonth(s.year, m);
+                s.setMonth(m);
+              }}
+              onYearChange={s.setYear}
+              onAddYear={s.addYear}
+            />
+          </h1>
           <HeaderAction icon={Plus} label="Add Category" onClick={() => setAddCatOpen(true)} />
         </div>
         <div className="mt-2.5 flex items-center justify-between gap-4">
@@ -262,6 +264,7 @@ function CategoryBlock({
                   size="icon"
                   variant="ghost"
                   className="h-7 w-7"
+                  aria-label="Save category name"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (name.trim()) api.renameCategory(category.id, name.trim());
@@ -357,6 +360,7 @@ function CategoryBlock({
               <Button
                 size="icon"
                 className="h-8 w-8"
+                aria-label="Add transaction"
                 onClick={() => {
                   const a = parseFloat(txAmount);
                   if (txName.trim() && !Number.isNaN(a)) {
@@ -416,6 +420,7 @@ function TransactionRow({
           size="icon"
           variant="ghost"
           className="h-7 w-7"
+          aria-label="Save transaction"
           onClick={() => {
             const num = parseFloat(a);
             if (n.trim() && !Number.isNaN(num)) {
@@ -426,7 +431,13 @@ function TransactionRow({
         >
           <Check className="h-3.5 w-3.5" />
         </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={onDelete}>
+        <Button
+          size="icon"
+          variant="ghost"
+          className="h-7 w-7"
+          aria-label={`Delete transaction ${name}`}
+          onClick={onDelete}
+        >
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -468,11 +479,12 @@ function PeriodPicker({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="group flex items-center gap-2 text-left">
-          <h1 className="text-2xl font-semibold leading-none tracking-tight">
-            {monthLabel}{" "}
-            <span className="text-muted-foreground/70">{year}</span>
-          </h1>
+        <button
+          className="group flex items-center gap-2 text-left"
+          aria-label={`Change period, currently ${monthLabel} ${year}`}
+        >
+          {monthLabel}{" "}
+          <span className="text-muted-foreground/70">{year}</span>
           <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
         </button>
       </PopoverTrigger>
