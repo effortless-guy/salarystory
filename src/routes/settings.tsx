@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Moon, Sun, Download, Upload } from "lucide-react";
+import { Moon, Sun, Download, Upload, Languages } from "lucide-react";
 import { Button } from "../components/ui/button";
 import {
   AlertDialog,
@@ -58,14 +58,6 @@ const CURRENCIES = [
   { code: "C$", label: "CAD C$" },
 ];
 
-const LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "es", label: "Español" },
-  { code: "fr", label: "Français" },
-  { code: "de", label: "Deutsch" },
-  { code: "ja", label: "日本語" },
-  { code: "hi", label: "हिन्दी" },
-];
 
 function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
