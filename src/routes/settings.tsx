@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { Moon, Sun, Download, Upload } from "lucide-react";
+import { Moon, Sun, Download, Upload, Languages } from "lucide-react";
 import { Button } from "../components/ui/button";
 import {
   AlertDialog,
@@ -37,9 +37,9 @@ export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Settings — Personal Finance" },
-      { name: "description", content: "Customize currency, theme, language and data backup." },
+      { name: "description", content: "Customize currency, theme and data backup." },
       { property: "og:title", content: "Settings — Personal Finance" },
-      { property: "og:description", content: "Customize currency, theme, language and data backup." },
+      { property: "og:description", content: "Customize currency, theme and data backup." },
     ],
   }),
   component: SettingsPage,
@@ -58,14 +58,6 @@ const CURRENCIES = [
   { code: "C$", label: "CAD C$" },
 ];
 
-const LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "es", label: "Español" },
-  { code: "fr", label: "Français" },
-  { code: "de", label: "Deutsch" },
-  { code: "ja", label: "日本語" },
-  { code: "hi", label: "हिन्दी" },
-];
 
 function SettingsPage() {
   const { settings, setSettings, hydrated } = useSettings();
@@ -138,18 +130,11 @@ function SettingsPage() {
               />
             </div>
           </Row>
-          <Row label="Language">
-            <Select
-              value={settings.language}
-              onValueChange={(v) => setSettings({ ...settings, language: v })}
-            >
-              <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {LANGUAGES.map((l) => (
-                  <SelectItem key={l.code} value={l.code}>{l.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <Row label="Language" description="More languages coming later">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Languages className="h-4 w-4" />
+              <span>English</span>
+            </div>
           </Row>
         </Section>
 
