@@ -100,7 +100,7 @@ export const uploadDriveBackup = createServerFn({ method: "POST" })
       `${data.content}\r\n--${boundary}--`;
 
     const res = await driveFetch(
-      "https://connector-gateway.lovable.dev/google_drive/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime",
+      "/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime",
       {
         method: "POST",
         headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
