@@ -202,6 +202,7 @@ function SettingsPage() {
               </Button>
             </div>
           </div>
+          <DriveBackup />
         </Section>
 
         <section className="space-y-2.5">
