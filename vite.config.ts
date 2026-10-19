@@ -27,6 +27,15 @@ export default defineConfig({
           globDirectory: "dist/client",
           globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
           navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//],
+          // Precache every page's HTML at install so a cold offline launch works
+          // even for tabs never visited online. Revision changes each build.
+          additionalManifestEntries: ["/", "/subscriptions", "/khatabook", "/networth", "/settings"].map(
+            (url) => ({ url, revision: String(Date.now()) }),
+          ),
+          // Asset detail pages (dynamic) fall back to the Net Worth shell offline;
+          // the client router then renders the right asset from local data.
+          navigateFallback: "/networth",
+          navigateFallbackAllowlist: [/^\/networth\//],
           runtimeCaching: [
             {
               urlPattern: ({ request }: { request: Request }) => request.mode === "navigate",
